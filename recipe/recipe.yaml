@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  version: "6.1.1"
+
+package:
+  name: zope.deferredimport
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/z/zope.deferredimport/zope_deferredimport-${{ version }}.tar.gz
+  sha256: 959052d3f5e05c4c7854b88716971985e0b1b44a5c0163e12d9a0b90e4e3b6cc
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=78.1.1
+  run:
+    - python >=${{ python_min }}
+    - zope.proxy
+
+tests:
+  - python:
+      imports:
+        - zope.deferredimport
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+
+about:
+  homepage: https://github.com/zopefoundation/zope.deferredimport
+  license: ZPL-2.1
+  license_file: LICENSE.txt
+  summary: defers import to when objects are actually used
+  description: |
+    Often, especially for package modules, you want to import names for
+    convenience, but not actually perform the imports until necessary.
+    The zope.deferredimport package provided facilities for defining
+    names in modules that will be imported from somewhere else when
+    used. You can also cause deprecation warnings to be issued when a
+    variable is used.
+  documentation: https://zopedeferredimport.readthedocs.io/
+  repository: https://github.com/zopefoundation/zope.deferredimport
+
+extra:
+  recipe-maintainers:
+    - ChrisBarker-NOAA
+    - daf
+    - jsmolic
