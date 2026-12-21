@@ -31,7 +31,7 @@ tests:
         - zope.deferredimport
       pip_check: true
       python_version:
-        - ${{ python_min }}
+        - ${{ python_min }}.*
         - '*'
 
 about:
