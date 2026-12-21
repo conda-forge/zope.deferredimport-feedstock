@@ -1,15 +1,15 @@
 schema_version: 1
 
 context:
-  version: "4.3.1"
+  version: "6.1.1"
 
 package:
   name: zope.deferredimport
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/z/zope.deferredimport/zope.deferredimport-${{ version }}.tar.gz
-  sha256: 57b2345e7b5eef47efcd4f634ff16c93e4265de3dcf325afc7315ade48d909e1
+  url: https://files.pythonhosted.org/packages/source/z/zope.deferredimport/zope_deferredimport-${{ version }}.tar.gz
+  sha256: 959052d3f5e05c4c7854b88716971985e0b1b44a5c0163e12d9a0b90e4e3b6cc
 
 build:
   noarch: python
@@ -20,7 +20,7 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - setuptools
+    - setuptools >=78.1.1
   run:
     - python >=${{ python_min }}
     - zope.proxy
